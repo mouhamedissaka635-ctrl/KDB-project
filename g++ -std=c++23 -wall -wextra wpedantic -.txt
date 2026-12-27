@@ -1,0 +1,1 @@
+g++ -std=c++23 -wall -wextra wpedantic -wshadow -wconversion -Imodules/bibliotheque/include -c modules/bibliotheque/src/Types.cpp modules/bibliotheque/src/Exemplaire.cpp modules/bibliotheque/src/Ouvrage.cpp modules/bibliotheque/src/catalogue.cpp
