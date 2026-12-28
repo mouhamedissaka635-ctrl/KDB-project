@@ -66,7 +66,7 @@ Ouvrage(
 Isbn{"978-2-212-12345-6"},
 "Titre valide",
 std::vector<std::string>{"Claire Martin"},
-std::chrono::year{99999},
+std::chrono::year::min(),
 Cote{"INFO-101"});
 });
 

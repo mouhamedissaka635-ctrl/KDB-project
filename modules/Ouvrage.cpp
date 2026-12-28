@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <format>
 #include <utility>
+#include <chrono>
 
 namespace uin::bibliotheque {
 
@@ -26,8 +27,9 @@ std::ranges::all_of(auteurs_, [](const std::string& a) { return !a.empty(); });
 if (!auteurs_valides) {
 throw ErreurBibliotheque("Un ouvrage doit avoir au moins un auteur non vide");
 }
-if (!annee_.ok()) {
-throw ErreurBibliotheque("Annee de publication invalide");
+if (!annee_.ok() || annee_ == std::chrono::year::min() ||
+    annee_ < std::chrono::year{1450} || annee_ > std::chrono::year{2027}) {
+    throw ErreurBibliotheque("Annee de publication invalide");
 }
 }
 
